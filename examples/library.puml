@@ -1,0 +1,10 @@
+@startuml
+class Item {
+  title: String
+}
+class Book {
+  pages: Integer
+  summary(): String
+}
+Item <|-- Book
+@enduml
