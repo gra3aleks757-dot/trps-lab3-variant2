@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: uml
+      POSTGRES_USER: uml
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "uml", "-d", "uml"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://uml:local-demo@db:5432/uml
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8083:8000"
+
+volumes:
+  db-data:
