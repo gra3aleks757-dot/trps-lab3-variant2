@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="library" name="Library">
+    <packagedElement xmi:type="uml:Class" xmi:id="item" name="Item">
+      <ownedAttribute name="title" type="String"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="book" name="Book">
+      <generalization general="item"/>
+      <ownedAttribute name="pages" type="Integer"/>
+      <ownedOperation name="summary">
+        <ownedParameter direction="return" type="String"/>
+      </ownedOperation>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
